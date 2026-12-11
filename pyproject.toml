@@ -16,7 +16,7 @@ license = "Apache-2.0"
 license-files = ["LICENSE", "LICENSE.magicui"]
 version = "0.0.0"
 requires-python = ">=3.11"
-keywords = []
+keywords = ["spaday", "Magic UI", "React", "shadcn", "animation", "web components"]
 
 classifiers = [
     "Development Status :: 3 - Alpha",
