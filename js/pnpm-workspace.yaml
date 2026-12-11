@@ -1,3 +1,5 @@
 allowBuilds:
   esbuild: true
   '@parcel/watcher': false
+minimumReleaseAgeExclude:
+  - '@1kbgz/spaday-shadcn@0.1.0'

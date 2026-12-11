@@ -3,7 +3,7 @@ import { AnimatedList } from "../registry/animated-list";
 import { InteractiveHoverButton } from "../registry/interactive-hover-button";
 import { NumberTicker } from "../registry/number-ticker";
 import css from "../dist/styles.css";
-import { defineReactElement } from "./react-element.js";
+import { defineReactElement } from "@1kbgz/spaday-shadcn";
 
 const stylesheet = new CSSStyleSheet();
 stylesheet.replaceSync(css);
@@ -18,17 +18,17 @@ stylesheet.insertRule(
   stylesheet.cssRules.length,
 );
 
-defineReactElement(
-  "magic-number-ticker",
-  ["value", "startValue", "direction", "delay", "decimalPlaces"],
-  ({ value = 0, ...props }) => <NumberTicker value={value} {...props} />,
+defineReactElement("magic-number-ticker", {
+  properties: ["value", "startValue", "direction", "delay", "decimalPlaces"],
+  render: ({ value = 0, ...props }) => (
+    <NumberTicker value={value} {...props} />
+  ),
   stylesheet,
-);
+});
 
-defineReactElement(
-  "magic-interactive-hover-button",
-  ["label", "disabled"],
-  ({ label, disabled }) => (
+defineReactElement("magic-interactive-hover-button", {
+  properties: ["label", "disabled"],
+  render: ({ label, disabled }) => (
     <InteractiveHoverButton
       type="button"
       disabled={disabled}
@@ -38,7 +38,7 @@ defineReactElement(
     </InteractiveHoverButton>
   ),
   stylesheet,
-);
+});
 
 function SlottedList({ host, delay }) {
   const [entries, setEntries] = useState([]);
@@ -77,21 +77,19 @@ function SlottedList({ host, delay }) {
     </AnimatedList>
   );
 }
-defineReactElement(
-  "magic-animated-list",
-  ["delay"],
-  (props, host) => <SlottedList host={host} {...props} />,
+defineReactElement("magic-animated-list", {
+  properties: ["delay"],
+  render: (props, host) => <SlottedList host={host} {...props} />,
   stylesheet,
-  "manual",
-);
+  slotAssignment: "manual",
+});
 
 import { components } from "./catalog.jsx";
 
 for (const [name, Component] of Object.entries(components)) {
-  defineReactElement(
-    `magic-${name}`,
-    ["config"],
-    ({ config = {} }) => <Component {...config} />,
+  defineReactElement(`magic-${name}`, {
+    properties: ["config"],
+    render: ({ config = {} }) => <Component {...config} />,
     stylesheet,
-  );
+  });
 }
