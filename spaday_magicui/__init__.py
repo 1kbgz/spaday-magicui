@@ -55,7 +55,13 @@ for entry in registry:
     )
     class_name = f"Magic{suffix}"
     tag = f"magic-{name}"
-    schema = ComponentSchema(tag=tag, class_name=class_name, summary=entry["title"], props=(PropertySchema(name="config", kind="json"),))
+    schema = ComponentSchema(
+        tag=tag,
+        class_name=class_name,
+        summary=entry["title"],
+        slots=tuple(entry.get("slots", ())),
+        props=(PropertySchema(name="config", kind="json"),),
+    )
     component = type(class_name, (Component,), {"__module__": __name__, "tag": tag, "schema": schema})
     globals()[class_name] = components[name] = component
     __all__.append(class_name)
