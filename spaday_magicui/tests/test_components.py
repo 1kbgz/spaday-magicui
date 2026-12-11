@@ -22,6 +22,7 @@ def test_list_preserves_interactive_python_children():
 
 
 def test_catalog_reports_static_slots():
-    assert components["animated-beam"].schema.slots == ("from", "to")
-    assert components["magic-card"].schema.slots == ("",)
-    assert components["word-rotate"].schema.slots == ()
+    for name, slots in {"animated-beam": ("from", "to"), "magic-card": ("",), "word-rotate": ()}.items():
+        schema = components[name].schema
+        assert schema is not None
+        assert schema.slots == slots
