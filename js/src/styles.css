@@ -1,0 +1,61 @@
+@import "tailwindcss" source(none);
+@import "../registry/animations.css";
+@source "../registry";
+@source "./adapters.jsx";
+@source "../../spaday_magicui/gallery.py";
+@custom-variant dark (&:where(.dark, .dark *, :host-context(.dark), :host-context(.dark) *));
+
+@theme inline {
+  --color-background: var(--magic-background, white);
+  --color-primary: var(--magic-primary, #18181b);
+  --color-primary-foreground: var(--magic-primary-foreground, white);
+}
+:host {
+  display: inline-block;
+  font-family: inherit;
+}
+:host(magic-animated-list) {
+  display: block;
+}
+
+@theme inline {
+  --color-foreground: var(--magic-foreground, #172922);
+  --color-muted-foreground: var(--magic-muted-foreground, #526358);
+  --color-accent: var(--magic-accent, #e3eee6);
+  --color-border: var(--magic-border, #bac8bf);
+  --color-1: oklch(66.2% 0.225 25.9);
+  --color-2: oklch(60.4% 0.26 302);
+  --color-3: oklch(69.6% 0.165 251);
+  --color-4: oklch(80.2% 0.134 225);
+  --color-5: oklch(90.7% 0.231 133);
+}
+:host {
+  position: relative;
+}
+.beam,
+.orbit,
+.pointer-area {
+  display: flex;
+  position: relative;
+  width: 100%;
+  min-height: 8rem;
+  justify-content: center;
+  align-items: center;
+}
+.beam {
+  justify-content: space-around;
+}
+.beam > span {
+  background: var(--magic-background, white);
+  padding: 0.5rem;
+  border: 1px solid;
+  border-radius: 0.5rem;
+  z-index: 1;
+}
+
+/* rough-notation installs this keyframe on document.head. */
+@keyframes rough-notation-dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
