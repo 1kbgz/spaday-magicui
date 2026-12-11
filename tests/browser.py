@@ -81,5 +81,23 @@ with sync_playwright() as playwright:
             if group == "Effects":
                 expect(page.locator("magic-animated-beam path").first).to_have_attribute("d", re.compile(r"M .+ Q .+"))
         assert len(seen) == 79
+        # Bindings can deliver their first value after the custom element mounts.
+        for name, config, selector in (
+            ("avatar-circles", {"avatarUrls": [{"imageUrl": "data:,", "profileUrl": "#"}]}, "img"),
+            ("kinetic-text", {"text": "Departing"}, ".sr-only"),
+            ("morphing-text", {"texts": ["Albany", "Buffalo"]}, "svg"),
+            ("word-rotate", {"words": ["Albany", "Buffalo"]}, "h1"),
+        ):
+            await_mount = """name => new Promise(resolve => {
+                const host = document.createElement('magic-' + name);
+                host.id = 'late-config';
+                document.body.append(host);
+                requestAnimationFrame(() => requestAnimationFrame(resolve));
+            })"""
+            page.evaluate(await_mount, name)
+            late = page.locator("#late-config")
+            late.evaluate("(host, config) => { host.config = config; }", config)
+            expect(late.locator(selector).first).to_be_attached()
+            late.evaluate("host => host.remove()")
     assert not errors, errors
     browser.close()

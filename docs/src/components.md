@@ -19,7 +19,7 @@ cities = MagicWordRotate(config={"words": ["Albany", "Buffalo", "Rochester"]})
 tree = components["file-tree"](config={"elements": [{"id": "dep", "name": "Departures.csv"}]})
 ```
 
-Text components and buttons take their content as `config["text"]`. Cards, Lens, Blur Fade, Backlight, and Cool Mode also accept positional Spaday children. File Tree takes nested `elements` with `id`, `name`, and optional `children`. Terminal takes a list of strings in `lines`. Marquee, Dock, Orbiting Circles, and Bento Grid take `items`. Animated Beam takes labels or named slots for `from` and `to`.
+Text components and buttons take their content as `config["text"]`. Cards, Lens, Blur Fade, Backlight, and Cool Mode also accept positional Spaday children. File Tree takes nested `elements` with `id`, `name`, and optional `children`. Terminal takes a list of strings in `lines`. Marquee, Dock, Orbiting Circles, and Bento Grid take `items`. Animated Beam takes labels or named slots for `from` and `to`. Dock and Orbiting Circles use the zero-based item index as the slot name. Their slot names depend on the supplied items.
 
 Tweet Card accepts a tweet payload in `config["tweet"]` and uses the same renderer as the upstream server component. Client Tweet Card accepts `id` or an `apiUrl` that returns a JSON object with a `data` field. The gallery supplies sample data for both.
 

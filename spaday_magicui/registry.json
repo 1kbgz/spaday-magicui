@@ -5,7 +5,11 @@
   },
   {
     "name": "animated-beam",
-    "title": "Animated Beam"
+    "title": "Animated Beam",
+    "slots": [
+      "from",
+      "to"
+    ]
   },
   {
     "name": "animated-circular-progress-bar",
@@ -41,15 +45,24 @@
   },
   {
     "name": "backlight",
-    "title": "Backlight"
+    "title": "Backlight",
+    "slots": [
+      ""
+    ]
   },
   {
     "name": "bento-grid",
-    "title": "Bento Grid"
+    "title": "Bento Grid",
+    "slots": [
+      ""
+    ]
   },
   {
     "name": "blur-fade",
-    "title": "Blur Fade"
+    "title": "Blur Fade",
+    "slots": [
+      ""
+    ]
   },
   {
     "name": "border-beam",
@@ -73,7 +86,10 @@
   },
   {
     "name": "cool-mode",
-    "title": "Cool Mode"
+    "title": "Cool Mode",
+    "slots": [
+      ""
+    ]
   },
   {
     "name": "dia-text-reveal",
@@ -109,7 +125,10 @@
   },
   {
     "name": "glare-hover",
-    "title": "Glare Hover"
+    "title": "Glare Hover",
+    "slots": [
+      ""
+    ]
   },
   {
     "name": "globe",
@@ -161,7 +180,10 @@
   },
   {
     "name": "lens",
-    "title": "Lens"
+    "title": "Lens",
+    "slots": [
+      ""
+    ]
   },
   {
     "name": "light-rays",
@@ -173,7 +195,10 @@
   },
   {
     "name": "magic-card",
-    "title": "Magic Card"
+    "title": "Magic Card",
+    "slots": [
+      ""
+    ]
   },
   {
     "name": "marquee",
@@ -189,7 +214,10 @@
   },
   {
     "name": "neon-gradient-card",
-    "title": "Neon Gradient Card"
+    "title": "Neon Gradient Card",
+    "slots": [
+      ""
+    ]
   },
   {
     "name": "noise-texture",
@@ -213,7 +241,10 @@
   },
   {
     "name": "pointer",
-    "title": "Pointer"
+    "title": "Pointer",
+    "slots": [
+      ""
+    ]
   },
   {
     "name": "progressive-blur",
@@ -309,7 +340,10 @@
   },
   {
     "name": "warp-background",
-    "title": "Warp Background"
+    "title": "Warp Background",
+    "slots": [
+      ""
+    ]
   },
   {
     "name": "word-rotate",

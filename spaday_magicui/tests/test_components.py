@@ -1,4 +1,4 @@
-from spaday_magicui import MagicAnimatedList, MagicInteractiveHoverButton, MagicNumberTicker, package
+from spaday_magicui import MagicAnimatedList, MagicInteractiveHoverButton, MagicNumberTicker, components, package
 from spaday_magicui.gallery import groups, page
 
 
@@ -19,3 +19,9 @@ def test_list_preserves_interactive_python_children():
     node = MagicAnimatedList(MagicInteractiveHoverButton(label="Reset"), MagicNumberTicker(value=42), delay=100).to_node()
     assert [child["tag"] for child in node["slots"]["default"]] == ["magic-interactive-hover-button", "magic-number-ticker"]
     assert node["props"]["delay"] == {"Int": 100}
+
+
+def test_catalog_reports_static_slots():
+    assert components["animated-beam"].schema.slots == ("from", "to")
+    assert components["magic-card"].schema.slots == ("",)
+    assert components["word-rotate"].schema.slots == ()

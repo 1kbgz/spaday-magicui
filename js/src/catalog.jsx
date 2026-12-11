@@ -81,7 +81,9 @@ export const components = {
   "aurora-text": ({ text = "", ...props }) => (
     <AuroraText {...props}>{text}</AuroraText>
   ),
-  "avatar-circles": AvatarCircles,
+  "avatar-circles": ({ avatarUrls, ...props }) => (
+    <AvatarCircles {...props} avatarUrls={avatarUrls ?? []} />
+  ),
   backlight: ({ text, ...props }) => (
     <Backlight {...props}>{text ?? <slot />}</Backlight>
   ),
@@ -122,7 +124,9 @@ export const components = {
   "icon-cloud": IconCloud,
   "interactive-grid-pattern": InteractiveGridPattern,
   iphone: Iphone,
-  "kinetic-text": KineticText,
+  "kinetic-text": ({ text, ...props }) => (
+    <KineticText {...props} text={text ?? ""} />
+  ),
   lens: ({ text, ...props }) => <Lens {...props}>{text ?? <slot />}</Lens>,
   "light-rays": LightRays,
   "line-shadow-text": ({ text = "", ...props }) => (
@@ -139,7 +143,8 @@ export const components = {
     </Marquee>
   ),
   meteors: Meteors,
-  "morphing-text": MorphingText,
+  "morphing-text": (props) =>
+    props.texts?.length ? <MorphingText {...props} /> : null,
   "neon-gradient-card": ({ text, ...props }) => (
     <NeonGradientCard {...props}>{text ?? <slot />}</NeonGradientCard>
   ),
@@ -193,5 +198,6 @@ export const components = {
   "warp-background": ({ text, ...props }) => (
     <WarpBackground {...props}>{text ?? <slot />}</WarpBackground>
   ),
-  "word-rotate": WordRotate,
+  "word-rotate": (props) =>
+    props.words?.length ? <WordRotate {...props} /> : null,
 };
