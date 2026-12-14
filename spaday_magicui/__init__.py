@@ -5,7 +5,7 @@ from pathlib import Path
 
 from spaday import Component, ComponentPackage, ComponentSchema, PropertySchema
 
-__version__ = "0.0.0"
+__version__ = "0.1.0"
 __all__ = ["MagicAnimatedList", "MagicInteractiveHoverButton", "MagicNumberTicker", "package"]
 
 
